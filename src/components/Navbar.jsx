@@ -1,101 +1,110 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
+import { useEffect, useState } from "react";
+import { links, navLinks } from "../constants";
+import { useActiveSection } from "../hooks";
+import { emit, EVENTS } from "../utils/events";
+import { shortcut } from "../utils/platform";
 
-const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+const ids = navLinks.map((l) => l.id);
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(ids);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <nav
-      className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20 bg-primary`}
+    <header
+      className={`fixed inset-x-0 top-0 z-30 transition-colors duration-300 ${
+        scrolled || open ? "border-b border-line bg-ink/95" : "border-b border-transparent"
+      }`}
     >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
-          <p className="text-white text-[18px] font-bold cursor-pointer flex">
-            Abdelrahman Ghoniem &nbsp;
-            <span className="sm:block hidden"> | Software Engineer</span>
-          </p>
-        </Link>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-8" aria-label="Main">
+        <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <img src="/favicon.svg" alt="" className="h-8 w-8" />
+          <span className="font-semibold text-text">Abdelrahman Ghoniem</span>
+        </a>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
+        <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
-            <li
-              key={link.id}
-              className={`${
-                active === link.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(link.title)}
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                aria-current={active === link.id ? "true" : undefined}
+                className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                  active === link.id ? "text-mint" : "text-muted hover:text-text"
+                }`}
+              >
+                {link.title}
+              </a>
+            </li>
+          ))}
+          <li className="ml-2">
+            <button
+              type="button"
+              onClick={() => emit(EVENTS.palette)}
+              aria-label="Open command menu"
+              className="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted transition-colors hover:border-mint/60 hover:text-mint"
             >
-              {link.id === "download" ? (
+              {shortcut("K")}
+            </button>
+          </li>
+          <li className="ml-2">
+            <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">
+              Résumé ↗
+            </a>
+          </li>
+        </ul>
+        <button
+          type="button"
+          className="flex h-10 w-10 items-center justify-center rounded-md text-text md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="relative block h-3 w-5">
+            <span
+              className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`}
+            />
+            <span
+              className={`absolute bottom-0 left-0 h-0.5 w-5 bg-current transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`}
+            />
+          </span>
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-line px-4 pb-6 pt-2 md:hidden">
+          <ul className="flex flex-col">
+            {navLinks.map((link) => (
+              <li key={link.id}>
                 <a
-                  href="https://drive.google.com/file/d/11_5Vwgygn784gpFzRrxm4unp2w_q10ri/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`#${link.id}`}
+                  onClick={() => setOpen(false)}
+                  className={`block py-3 text-lg ${active === link.id ? "text-mint" : "text-text"}`}
                 >
                   {link.title}
                 </a>
-              ) : (
-                <a href={`#${link.id}`}>{link.title}</a>
-              )}
-            </li>
-          ))}
-        </ul>
-
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-col gap-4">
-              {navLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className={`${
-                    active === link.title ? "text-white" : "text-secondary"
-                  } font-poppins font-medium cursor-pointer text-[16px]`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(link.title);
-                  }}
-                >
-                  {link.id === "download" ? (
-                    <a
-                      href="https://drive.google.com/file/d/11_5Vwgygn784gpFzRrxm4unp2w_q10ri/view?usp=drive_link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.title}
-                    </a>
-                  ) : (
-                    <a href={`#${link.id}`}>{link.title}</a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+              </li>
+            ))}
+          </ul>
+          <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3 inline-flex">
+            Résumé ↗
+          </a>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
-};
-
-export default Navbar;
+}

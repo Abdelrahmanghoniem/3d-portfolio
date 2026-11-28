@@ -1,27 +1,28 @@
-"/* eslint-env node */"
 /** @type {import('tailwindcss').Config} */
-export const content = ["./src/**/*.{js,jsx,ts,tsx,html}"];
-export const mode = "jit";
-export const theme = {
-  extend: {
-    colors: {
-      primary: "#050816",
-      secondary: "#aaa6c3",
-      tertiary: "#151030",
-      "black-100": "#100d25",
-      "black-200": "#090325",
-      "white-100": "#f3f3f3",
-    },
-    boxShadow: {
-      card: "0px 35px 120px -15px #211e35",
-    },
-    screens: {
-      xxs: "320px", 
-      xs: "450px",
-    },
-    backgroundImage: {
-      "hero-pattern": "url('/src/assets/herobg.png')",
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        ink: "#06080c",
+        surface: "#0c1016",
+        raised: "#121821",
+        line: "#1d2530",
+        text: "#e6edf3",
+        muted: "#8b95a5",
+        mint: "#5eead4",
+        indigo: "#818cf8",
+        amber: "#fbbf24",
+        claude: "#d97757",
+      },
+      fontFamily: {
+        sans: ['"Space Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "Consolas", "monospace"],
+      },
+      screens: {
+        xs: "450px",
+      },
     },
   },
+  plugins: [],
 };
-export const plugins = [];

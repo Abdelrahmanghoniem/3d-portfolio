@@ -1,9 +1,16 @@
-# React + Vite
+# Abdelrahman Ghoniem — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React, Vite, Tailwind CSS, Framer Motion and react-three-fiber.
+All 3D scenes (the hero "systems core" and the contact globe) are generated in code; there are no model files to download.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-"# 3d-portfolio" 
+```bash
+npm install
+cp .env.example .env   # fill in your EmailJS IDs (optional: without them the form opens a mailto link)
+npm run dev
+```
+
+## Edit content
+
+Everything you'd update over time (role, skills, experience, projects, links) lives in `src/constants/index.js`.

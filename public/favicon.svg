@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#06080c"/>
+  <path d="M32 9 52 20.5v23L32 55 12 43.5v-23Z" fill="none" stroke="#5eead4" stroke-width="3" stroke-linejoin="round"/>
+  <text x="32" y="39.5" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#e6edf3">AG</text>
+</svg>

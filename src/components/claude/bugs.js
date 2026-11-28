@@ -1,0 +1,102 @@
+// Bug-hunt rounds: real bugs from the stack I work in. `bug` is the 0-based index of the faulty line.
+export const BUGS = [
+  {
+    file: "useUser.js",
+    lang: "React",
+    lines: [
+      "export function useUser(id) {",
+      "  const [user, setUser] = useState(null);",
+      "  useEffect(() => {",
+      "    fetch(`/api/users/${id}`)",
+      "      .then((r) => r.json())",
+      "      .then(setUser);",
+      "  }, []);",
+      "  return user;",
+      "}",
+    ],
+    bug: 6,
+    fix: "  }, [id]);",
+    why: "The effect never re-runs when `id` changes, so the old user stays on screen. It needs `id` in the dependency array.",
+  },
+  {
+    file: "raise.sql",
+    lang: "SQL Server",
+    lines: [
+      "-- 10% raise for the Cairo office only",
+      "UPDATE e",
+      "SET e.Salary = e.Salary * 1.10",
+      "FROM Employees e",
+      "JOIN Offices o ON o.Id = e.OfficeId;",
+    ],
+    bug: 4,
+    fix: "JOIN Offices o ON o.Id = e.OfficeId WHERE o.City = 'Cairo';",
+    why: "There's no WHERE clause, so every office gets the raise. Filter on o.City = 'Cairo'.",
+  },
+  {
+    file: "lastItems.js",
+    lang: "JavaScript",
+    lines: [
+      "export function lastItems(list, n) {",
+      "  const out = [];",
+      "  for (let i = list.length - n; i <= list.length; i++) {",
+      "    out.push(list[i]);",
+      "  }",
+      "  return out;",
+      "}",
+    ],
+    bug: 2,
+    fix: "  for (let i = list.length - n; i < list.length; i++) {",
+    why: "Off by one: `<=` reads one past the end of the array and pushes `undefined`. It should be `<`.",
+  },
+  {
+    file: "orders.route.js",
+    lang: "Express",
+    lines: [
+      "router.get('/orders/:id', async (req, res) => {",
+      "  const order = db.orders.findById(req.params.id);",
+      "  if (!order) return res.status(404).end();",
+      "  res.json(order);",
+      "});",
+    ],
+    bug: 1,
+    fix: "  const order = await db.orders.findById(req.params.id);",
+    why: "Missing `await`: `order` is a Promise, which is always truthy, so the 404 never fires and the response is `{}`.",
+  },
+  {
+    file: "profile.spec.ts",
+    lang: "Playwright",
+    lines: [
+      "test('saves the profile', async ({ page }) => {",
+      "  await page.goto('/profile');",
+      "  await page.getByLabel('Name').fill('Ana');",
+      "  page.getByRole('button', { name: 'Save' }).click();",
+      "  await expect(page.getByText('Saved')).toBeVisible();",
+      "});",
+    ],
+    bug: 3,
+    fix: "  await page.getByRole('button', { name: 'Save' }).click();",
+    why: "The click isn't awaited, so the test races ahead and becomes flaky. Every Playwright action needs `await`.",
+  },
+  {
+    file: "auth.js",
+    lang: "JavaScript",
+    lines: [
+      "export function isAdmin(user) {",
+      "  if (user.role = 'admin') {",
+      "    return true;",
+      "  }",
+      "  return false;",
+      "}",
+    ],
+    bug: 1,
+    fix: "  if (user.role === 'admin') {",
+    why: "`=` assigns instead of comparing, so every user becomes an admin. Use `===`.",
+  },
+];
+
+// How long Claude spends reading each line, per difficulty (ms).
+export const DIFFICULTY = {
+  easy: { read: 1300, label: "easy" },
+  normal: { read: 850, label: "normal" },
+  hard: { read: 480, label: "hard" },
+};

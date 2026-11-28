@@ -28,7 +28,10 @@ export default [
       ...react.configs.recommended.rules,
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
-      'react/jsx-no-target-blank': 'off',
+      // Plain JS project: props are documented by usage, not prop-types.
+      'react/prop-types': 'off',
+      // react-three-fiber elements take three.js props React doesn't know about.
+      'react/no-unknown-property': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
