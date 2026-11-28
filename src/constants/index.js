@@ -196,6 +196,6 @@ export const projects = [
     tags: ["React", "Three.js", "Tailwind CSS", "Claude"],
     visual: "waves",
     source: "https://github.com/Abdelrahmanghoniem/3d-portfolio",
-    live: "https://3d-portfolio-three-ebon-53.vercel.app/",
+    live: "https://abdelrahman-ghoniem.vercel.app/",
   },
 ];
