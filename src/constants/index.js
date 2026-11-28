@@ -5,7 +5,7 @@ export const links = {
   email: "abdelrahman.gh2002@gmail.com",
   github: "https://github.com/Abdelrahmanghoniem",
   linkedin: "https://www.linkedin.com/in/abdelrahman-ghoniem-827710263",
-  cv: "https://drive.google.com/file/d/11_5Vwgygn784gpFzRrxm4unp2w_q10ri/view?usp=drive_link",
+  cv: "https://drive.google.com/file/d/1TMJMSc1gmnx-9L5SWoqL85zkCuDsItQ3/view?usp=drive_link",
 };
 
 export const navLinks = [
