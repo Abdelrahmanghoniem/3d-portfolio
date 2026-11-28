@@ -67,7 +67,7 @@ export const profile = {
 
 // Content below comes from my CV. Client work is covered by agreements, so it's described, never shown.
 export const about = [
-  "Full-stack engineer specializing in React, Node.js and the MERN stack. I ship production web apps end to end, from database design to deployment, for enterprise clients in petroleum and steel manufacturing.",
+  "Full-stack engineer specializing in React, Node.js and the MERN stack. I ship production web apps end to end, from database design to deployment, for enterprise clients in the energy and manufacturing sectors.",
   "I enjoy modernizing legacy systems and weaving AI-assisted tooling into everyday development, and I help my team adopt it too.",
 ];
 
@@ -85,15 +85,12 @@ export const experiences = [
     date: "Mar 2025 — Present",
     current: true,
     points: [
-      "Led adoption of Cursor IDE and AI-enabled workflows, cutting development time by 30%.",
-      "Migrated 3 legacy Visual C++/MFC desktop apps to a browser-based React 19 + Node.js stack.",
-      "Built an AI skill that turns hand-drawn sketches into frontend screens: ~4 hours down to 3 prompts.",
-      "Automated report and lifecycle-module generation with AI tooling: ~10 work-days down to ~4 hours.",
-      "Cut AI tooling costs by ~67% for a 4-person team with prompt and token optimization.",
-      "Built SQL Server and ClickUp MCP integrations, turning 700 UI buttons into organized subtasks.",
-      "Led full-stack delivery across 5+ concurrent enterprise projects, coordinated in ClickUp.",
+      "Delivered full-stack features across 5+ concurrent enterprise projects in the energy and manufacturing sectors, from SQL Server data models and Node.js REST APIs to React interfaces.",
+      "Migrated 3 legacy Visual C++/MFC desktop apps to a browser-based React 19 + Node.js stack, giving users remote, install-free access.",
+      "Introduced AI-assisted development (Cursor, Claude) across the team: cut development time by 30%, cut AI tooling costs by ~67%, and turned ~10-day module generation into ~4 hours.",
+      "Built AI skills and MCP integrations (SQL Server, ClickUp) that generate screens from sketches in 3 prompts and give AI tools secure access to project data.",
     ],
-    stack: ["React", "Node.js", "SQL Server", "Cursor IDE", "Claude", "MCP servers"],
+    stack: ["React", "Node.js", "REST APIs", "SQL Server", "Claude", "MCP servers"],
   },
 ];
 
