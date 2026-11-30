@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { claude } from "../../constants";
 import { useClaudeMode } from "../../hooks";
 import { toggleClaude } from "../../utils/events";
+import ShipIt from "../game/ShipIt";
 import Section from "../Section";
-import BugHunt from "./BugHunt";
 import Spark from "./Spark";
 
 // "Built with Claude" button: opens a short card on how I actually use Claude day to day.
@@ -31,7 +31,7 @@ function BuiltWithClaude() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="group flex items-center gap-2 rounded-full border border-claude/60 bg-claude/10 px-4 py-2 font-mono text-sm text-claude transition-colors hover:bg-claude/20"
+        className="group flex min-h-[40px] items-center gap-2 rounded-full border border-claude/60 bg-claude/10 px-4 text-sm font-medium text-claude transition-colors hover:bg-claude/20"
       >
         <Spark size={16} className="transition-transform duration-500 group-hover:rotate-90" />
         Built with Claude
@@ -84,19 +84,19 @@ function BuiltWithClaude() {
 
 export default function ClaudeSection() {
   return (
-    <Section id="claude" index="05" eyebrow="built with claude" title="Can you find the bug before Claude?">
+    <Section id="claude" title="Can you ship it?">
       <div className="-mt-6 mb-8 flex flex-wrap items-start justify-between gap-4">
         <p className="max-w-2xl text-muted">
-          I build with Claude Code every day. Race it through six real bugs from my stack, each in your own editor. Yes,
-          you can grab its cursor.
+          Five feature requests from a normal full-stack day. Build each one layer by layer and ship it before it breaks
+          in production.
         </p>
         <BuiltWithClaude />
       </div>
 
-      <BugHunt />
+      <ShipIt />
 
-      <p className="mt-3 font-mono text-[11px] text-muted">
-        Claude&apos;s moves in this game are simulated · best times are saved in your browser
+      <p className="mt-3 text-xs text-muted">
+        sounds are generated in your browser · best time is saved on this device
       </p>
     </Section>
   );

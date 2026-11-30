@@ -189,7 +189,7 @@ export const projects = [
     name: "This portfolio",
     kind: "Personal · 2026",
     description:
-      "React + Three.js site with a custom particle shader, a working terminal, and a bug-hunt race against Claude.",
+      "React + Three.js site with a custom particle shader, a working terminal, and Ship It, a game about building full-stack features.",
     tags: ["React", "Three.js", "Tailwind CSS", "Claude"],
     visual: "waves",
     source: "https://github.com/Abdelrahmanghoniem/3d-portfolio",

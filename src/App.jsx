@@ -4,6 +4,7 @@ import About from "./components/About";
 import CanvasBoundary from "./components/CanvasBoundary";
 import CommandPalette from "./components/CommandPalette";
 import ClaudeSection from "./components/claude/ClaudeSection";
+import ClaudeSwarm from "./components/claude/ClaudeSwarm";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
@@ -137,6 +138,7 @@ export default function App() {
         </CanvasBoundary>
       )}
       <Navbar />
+      <ClaudeSwarm />
       <main>
         <Hero />
         <About />

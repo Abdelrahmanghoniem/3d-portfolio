@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { experiences, learning } from "../constants";
 import { useFocus } from "../context";
-import { reveal } from "../utils/motion";
 import { uses } from "../utils/skills";
 import Section from "./Section";
 import { SkillChip } from "./ui";
@@ -15,27 +15,22 @@ function Job({ job, index }) {
 
   return (
     <motion.li
-      variants={reveal}
-      custom={index}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.3 }}
       className="relative"
     >
       <span
         className={`absolute -left-[29px] top-7 h-3 w-3 rounded-full border-2 sm:-left-[45px] ${
-          job.current ? "border-mint bg-mint shadow-[0_0_12px_#5eead4]" : "border-muted bg-ink"
+          job.current ? "border-mint bg-mint ring-4 ring-mint/15" : "border-muted bg-ink"
         }`}
         aria-hidden="true"
       />
       <article
-        className={`card spot p-6 transition-shadow sm:p-8 ${match ? "border-mint/60 shadow-[0_0_0_1px_#5eead4]" : ""}`}
+        className={`card spot p-6 sm:p-8 ${match ? "!border-mint/70" : ""}`}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-xl font-semibold text-text">
             {job.role} <span className="text-muted">· {job.company}</span>
           </h3>
-          <p className="font-mono text-sm text-muted">{job.date}</p>
+          <p className="text-sm tabular-nums text-muted">{job.date}</p>
         </div>
 
         <ul className="mt-5 space-y-3 text-muted">
@@ -65,9 +60,10 @@ function Job({ job, index }) {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="mt-4 font-mono text-xs text-mint hover:underline"
+            className="link mt-4 min-h-[32px] text-sm"
           >
-            {open ? "− show less" : `+ ${rest.length} more`}
+            {open ? "Show less" : `Show ${rest.length} more`}
+            <ChevronDown size={15} aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
           </button>
         )}
 
@@ -84,27 +80,19 @@ function Job({ job, index }) {
 // Courses & certificates as a compact list: everything visible at a glance.
 function Courses() {
   return (
-    <div className="mt-16">
-      <h3 className="font-mono text-sm text-muted">{"// courses & certificates"}</h3>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-        {learning.map((c, i) => (
-          <motion.li
-            key={c.title}
-            variants={reveal}
-            custom={i}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="card spot p-5"
-          >
-            <div className="flex items-start justify-between gap-4">
+    <div className="mt-20">
+      <h3 className="text-xl font-semibold text-text">Education &amp; courses</h3>
+      <ul className="mt-5 border-t border-line">
+        {learning.map((c) => (
+          <li key={c.title} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:gap-8">
+            <div>
               <p className="font-medium text-text">{c.title}</p>
-              <p className="shrink-0 font-mono text-xs text-muted">{c.date}</p>
+              <p className="mt-0.5 text-sm text-muted">
+                {c.issuer} · {c.notes[0]}
+              </p>
             </div>
-            <p className="mt-1 text-sm text-muted">
-              {c.issuer} · {c.notes[0]}
-            </p>
-          </motion.li>
+            <p className="text-sm tabular-nums text-muted sm:pt-0.5">{c.date}</p>
+          </li>
         ))}
       </ul>
     </div>
@@ -117,7 +105,7 @@ export default function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
   return (
-    <Section id="experience" index="02" eyebrow="experience" title="Where I've been building.">
+    <Section id="experience" title="Where I've been building.">
       <div ref={listRef} className="relative">
         <span className="absolute left-0 top-0 h-full w-px bg-line" aria-hidden="true" />
         <motion.span

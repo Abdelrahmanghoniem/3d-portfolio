@@ -28,36 +28,6 @@ export function Magnetic({ children, strength = 0.3 }) {
   );
 }
 
-// Card that tilts toward the cursor in 3D.
-export function TiltCard({ children, className = "", max = 7, ...rest }) {
-  const reduce = useReducedMotion();
-  const rx = useSpring(0, { stiffness: 200, damping: 20 });
-  const ry = useSpring(0, { stiffness: 200, damping: 20 });
-
-  const onMove = (e) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * max * 2);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
-  };
-  const reset = () => {
-    rx.set(0);
-    ry.set(0);
-  };
-
-  return (
-    <motion.div
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      className={className}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 // A technology chip you can click to highlight everywhere it's used.
 export function SkillChip({ name, count }) {
   const { focus, setFocus } = useFocus();
@@ -67,12 +37,11 @@ export function SkillChip({ name, count }) {
       type="button"
       onClick={() => setFocus(active ? null : name)}
       aria-pressed={active}
-      className={`chip transition-colors hover:border-mint/60 hover:text-mint ${
-        active ? "!border-mint !bg-mint/15 !text-mint" : ""
-      }`}
+      title={count > 0 ? `Used in ${count} place${count > 1 ? "s" : ""} below` : undefined}
+      className={`chip hover:!border-mint/60 hover:!text-mint ${active ? "!border-mint !bg-mint/15 !text-mint" : ""}`}
     >
       {name}
-      {count > 0 && <span className="ml-1.5 text-muted">{count}</span>}
+      {count > 0 && <span className="text-xs tabular-nums text-muted">{count}</span>}
     </button>
   );
 }

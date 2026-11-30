@@ -1,65 +1,48 @@
-import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 import { about, highlights } from "../constants";
-import { reveal } from "../utils/motion";
 import Section from "./Section";
 import Terminal from "./Terminal";
 
+const Cmd = ({ children }) => <code className="font-mono text-[0.9em] text-text">{children}</code>;
+
 export default function About() {
   return (
-    <Section id="about" index="01" eyebrow="about" title="Production apps, end to end.">
+    <Section id="about" title="Production apps, end to end.">
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-5 text-lg leading-relaxed text-muted">
+        <div className="max-w-[65ch] space-y-5 text-pretty text-lg leading-relaxed text-muted">
           {about.map((p, i) => (
-            <motion.p
-              key={i}
-              variants={reveal}
-              custom={i}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-            >
-              {p}
-            </motion.p>
+            <p key={i}>{p}</p>
           ))}
         </div>
 
         <ul className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl border border-line bg-line">
-          {highlights.map((h, i) => (
-            <motion.li
-              key={h.label}
-              variants={reveal}
-              custom={i}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-            >
+          {highlights.map((h) => (
+            <li key={h.label}>
               <a
                 href={`#${h.target}`}
                 className="spot group block h-full bg-surface p-5 transition-colors hover:bg-raised"
               >
-                <span className="flex items-center justify-between font-mono text-xs uppercase tracking-wider text-muted">
+                <span className="flex items-center justify-between text-sm text-muted">
                   {h.label}
-                  <span className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                    →
-                  </span>
+                  <ArrowDown
+                    size={15}
+                    aria-hidden="true"
+                    className="opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  />
                 </span>
-                <span className="mt-2 block font-medium text-text">{h.value}</span>
+                <span className="mt-1.5 block font-medium text-text">{h.value}</span>
               </a>
-            </motion.li>
+            </li>
           ))}
         </ul>
       </div>
 
-      <motion.div
-        variants={reveal}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        className="mt-14"
-      >
-        <p className="mb-4 font-mono text-sm text-muted">{"// prefer typing? try `whoami`, `skills` or `hire`"}</p>
+      <div className="mt-14">
+        <p className="mb-4 text-muted">
+          Prefer typing? Try <Cmd>whoami</Cmd>, <Cmd>skills</Cmd> or <Cmd>hire</Cmd> below.
+        </p>
         <Terminal />
-      </motion.div>
+      </div>
     </Section>
   );
 }

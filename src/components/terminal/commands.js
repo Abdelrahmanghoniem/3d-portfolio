@@ -18,7 +18,8 @@ import {
   setTheme,
   shockwave,
   supernova,
-  playClaude,
+  playGame,
+  toggleSwarm,
 } from "../../utils/events";
 import { usageOf } from "../../utils/skills";
 
@@ -62,7 +63,9 @@ export const HELP = [
   ["morph <shape>", "reshape the 3D particles"],
   ["theme <name>", "recolour the particles"],
   ["shock | supernova", "play with the particles"],
-  ["claude", "race Claude to find a bug"],
+  ["play", "the Ship It game"],
+  ["claude", "how I build with Claude"],
+  ["swarm", "replay the Claude crew building the page"],
   ["guess", "a number-guessing game"],
   ["matrix", "you know what this does"],
   ["joke", "a developer joke"],
@@ -301,12 +304,18 @@ export function run(raw, ctx) {
     case "supernova":
       supernova();
       return [out("✷ supernova. give it a second to pull itself back together.", "accent")];
+    case "swarm":
+      toggleSwarm();
+      return [out("✳ replaying the Claude crew building the page.", "claude")];
+    case "play":
+      playGame();
+      return [out("🚀 scrolling to Ship It: build 5 features layer by layer, then ship them.", "accent")];
     case "claude":
-      playClaude();
+      playGame();
       return [
         pre(CLAUDE_ART + "   " + claude.headline, "claude"),
         ...claude.points.map((p) => out(`  ▹ ${p}`)),
-        out("→ scrolling to the Built with Claude section: race Claude to the bug", "claude"),
+        out("→ scrolling to the Built with Claude card, next to the Ship It game", "claude"),
         cmd("→ or make the 3D Claude-coloured: theme claude", "theme claude"),
       ];
     case "guess":

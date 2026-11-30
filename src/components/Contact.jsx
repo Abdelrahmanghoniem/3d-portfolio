@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
 import { links } from "../constants";
 import { copyText, EVENTS, supernova, toast } from "../utils/events";
 import { isModKey, shortcut } from "../utils/platform";
@@ -59,8 +60,8 @@ function Field({ name, label, error, touched, children }) {
     <label className="block">
       <span className="field-label flex justify-between">
         {label}
-        <span className={ok ? "text-mint" : "text-amber"} aria-live="polite">
-          {ok ? "✓" : touched ? error : ""}
+        <span className={`inline-flex items-center gap-1 ${ok ? "text-mint" : "text-amber"}`} aria-live="polite">
+          {ok ? <Check size={15} aria-label="Looks good" /> : touched ? error : ""}
         </span>
       </span>
       {children}
@@ -83,8 +84,8 @@ function InboxPreview({ form }) {
           exit={{ opacity: 0, y: 12 }}
           className="card w-full max-w-sm p-4 text-left shadow-2xl"
         >
-          <p className="flex justify-between font-mono text-[11px] text-muted">
-            <span>inbox preview</span>
+          <p className="flex justify-between text-xs text-muted">
+            <span>Inbox preview</span>
             <span>just now</span>
           </p>
           <p className="mt-2 truncate font-medium text-text">{form.name || "Your name"}</p>
@@ -117,7 +118,7 @@ export default function Contact() {
     const onPrefill = (e) => {
       setForm((f) => ({ ...f, ...e.detail }));
       setTouched({ name: true, email: true, message: true });
-      toast("Form filled from the terminal ✔");
+      toast("Form filled from the terminal");
     };
     window.addEventListener(EVENTS.prefill, onPrefill);
     return () => window.removeEventListener(EVENTS.prefill, onPrefill);
@@ -156,7 +157,7 @@ export default function Contact() {
       setTouched({});
       setStatus({ state: "sent", message: "Thanks, your message is on its way. I'll reply soon." });
       supernova();
-      toast("Message sent ✔");
+      toast("Message sent");
     } catch (err) {
       console.error(err);
       setStatus({ state: "error", message: `Something went wrong. You can email me directly at ${links.email}.` });
@@ -175,34 +176,34 @@ export default function Contact() {
   });
 
   return (
-    <Section id="contact" index="06" eyebrow="contact" title="Let's build something.">
+    <Section id="contact" title="Let's build something.">
       <div className="grid items-start gap-10 lg:grid-cols-2">
         <div>
-          <p className="max-w-md text-lg text-muted">Open to full-stack roles. Send a message or email me:</p>
+          <p className="max-w-lg text-balance text-lg text-muted">Open to full-stack roles, remote or in Cairo. Send a message or email me directly.</p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <a href={`mailto:${links.email}`} className="btn-ghost py-2 font-mono text-sm">
+            <a href={`mailto:${links.email}`} className="btn-ghost text-sm">
               {links.email}
             </a>
             <Magnetic>
               <button
                 type="button"
-                onClick={() => copyText(links.email, "Email copied ✔")}
-                className="btn-ghost py-2 text-sm"
+                onClick={() => copyText(links.email, "Email copied")}
+                className="btn-ghost text-sm"
               >
-                Copy
+                <Copy size={15} aria-hidden="true" /> Copy
               </button>
             </Magnetic>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost py-2 text-sm">
-              LinkedIn ↗
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">
+              LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
 
-          <p className="mt-4 flex items-center gap-2 font-mono text-xs text-muted">
+          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
             <span
               className={`inline-block h-2 w-2 rounded-full ${online ? "bg-mint shadow-[0_0_8px_#5eead4]" : "bg-amber"}`}
             />
-            {time} in Cairo ·{" "}
+            <span className="tabular-nums text-text">{time}</span> in Cairo ·{" "}
             {online
               ? "probably at my desk, replies usually the same day"
               : "off hours here, I'll reply on the next working day"}
@@ -232,7 +233,7 @@ export default function Contact() {
                         area?.setSelectionRange(t.text.length, t.text.length);
                       });
                     }}
-                    className="chip hover:border-mint/60 hover:text-mint"
+                    className="chip hover:!border-mint/60 hover:!text-mint"
                   >
                     {t.label}
                   </button>
@@ -266,11 +267,12 @@ export default function Contact() {
 
             <div className="flex flex-wrap items-center gap-4">
               <Magnetic strength={0.2}>
-                <button type="submit" disabled={sending} className="btn-primary disabled:opacity-60">
+                <button type="submit" disabled={sending} aria-busy={sending} className="btn-primary disabled:cursor-wait disabled:opacity-60">
                   {sending ? "Sending…" : "Send message"}
+                  <Send size={16} aria-hidden="true" className={sending ? "animate-pulse" : ""} />
                 </button>
               </Magnetic>
-              <span className="font-mono text-[11px] text-muted">
+              <span className="text-sm text-muted">
                 or <kbd>{shortcut("Enter")}</kbd>
               </span>
               <p role="status" className={`w-full text-sm ${status.state === "error" ? "text-amber" : "text-mint"}`}>
@@ -290,7 +292,9 @@ export default function Contact() {
           className="relative hidden aspect-square w-full max-w-[520px] flex-col items-center justify-end gap-4 lg:flex"
         >
           <InboxPreview form={form} />
-          <p className="whitespace-nowrap font-mono text-xs text-muted">Cairo, Egypt · {time} · remote-friendly</p>
+          <p className="whitespace-nowrap text-sm text-muted">
+            Cairo, Egypt · <span className="tabular-nums">{time}</span> · remote-friendly
+          </p>
         </div>
       </div>
     </Section>

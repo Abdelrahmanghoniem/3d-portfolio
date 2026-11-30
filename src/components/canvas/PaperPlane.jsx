@@ -30,6 +30,7 @@ export default function PaperPlane({ world, onDirectHit }) {
   const group = useRef();
   const body = useRef();
   const trail = useRef();
+  const trailGroup = useRef();
   const geometry = useMemo(planeGeometry, []);
   const state = useRef({
     angle: 0,
@@ -41,6 +42,7 @@ export default function PaperPlane({ world, onDirectHit }) {
     handled: new Set(),
     lastNova: -10,
     prev: new THREE.Vector3(),
+    wasVisible: false,
   });
 
   const trailData = useMemo(() => {
@@ -52,7 +54,10 @@ export default function PaperPlane({ world, onDirectHit }) {
     return { g, positions, colors };
   }, []);
 
-  const tmp = useMemo(() => ({ pos: new THREE.Vector3(), next: new THREE.Vector3(), color: new THREE.Color() }), []);
+  const tmp = useMemo(
+    () => ({ pos: new THREE.Vector3(), next: new THREE.Vector3(), local: new THREE.Vector3(), color: new THREE.Color() }),
+    [],
+  );
 
   useFrame((_, delta) => {
     const s = state.current;
@@ -60,6 +65,8 @@ export default function PaperPlane({ world, onDirectHit }) {
     const visible = world.contact > 0.02;
     g.visible = visible;
     trail.current.visible = visible;
+    const appeared = visible && !s.wasVisible;
+    s.wasVisible = visible;
     if (!visible) return;
 
     const t = world.time;
@@ -132,12 +139,20 @@ export default function PaperPlane({ world, onDirectHit }) {
     s.flash = THREE.MathUtils.damp(s.flash, 0, 3, delta);
     body.current.material.emissiveIntensity = 0.25 + s.flash * 1.8;
 
-    // Fading trail behind the plane.
+    // Fading trail behind the plane. The globe's centre follows the page as it scrolls, so the trail
+    // lives in a group that moves with the centre and stores points relative to it; otherwise old
+    // world-space points stay put while the plane moves on, drawing a long streak down the screen.
     const { positions, colors, g: tg } = trailData;
-    if (s.prev.distanceToSquared(tmp.pos) > 0.0004 || positions[0] === 0) {
+    trailGroup.current.position.copy(world.center);
+    tmp.local.copy(tmp.pos).sub(world.center);
+    if (appeared) {
+      // Start collapsed on the plane rather than at the origin or where it was last seen.
+      for (let i = 0; i < TRAIL; i++) tmp.local.toArray(positions, i * 3);
+      s.prev.copy(tmp.local);
+    } else if (s.prev.distanceToSquared(tmp.local) > 0.0004) {
       positions.copyWithin(3, 0, (TRAIL - 1) * 3);
-      tmp.pos.toArray(positions, 0);
-      s.prev.copy(tmp.pos);
+      tmp.local.toArray(positions, 0);
+      s.prev.copy(tmp.local);
     }
     tmp.color.copy(world.colorA);
     for (let i = 0; i < TRAIL; i++) {
@@ -165,9 +180,11 @@ export default function PaperPlane({ world, onDirectHit }) {
           />
         </mesh>
       </group>
-      <line ref={trail} geometry={trailData.g} frustumCulled={false}>
-        <lineBasicMaterial vertexColors transparent blending={THREE.AdditiveBlending} depthWrite={false} />
-      </line>
+      <group ref={trailGroup}>
+        <line ref={trail} geometry={trailData.g} frustumCulled={false}>
+          <lineBasicMaterial vertexColors transparent blending={THREE.AdditiveBlending} depthWrite={false} />
+        </line>
+      </group>
     </>
   );
 }

@@ -7,22 +7,22 @@ export default function Footer() {
         <p>© {new Date().getFullYear()} Abdelrahman Ghoniem</p>
         <ul className="flex gap-6">
           <li>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-block py-2 transition-colors hover:text-text">
               GitHub
             </a>
           </li>
           <li>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block py-2 transition-colors hover:text-text">
               LinkedIn
             </a>
           </li>
           <li>
-            <a href={`mailto:${links.email}`} className="hover:text-text">
+            <a href={`mailto:${links.email}`} className="inline-block py-2 transition-colors hover:text-text">
               Email
             </a>
           </li>
           <li>
-            <a href={links.cv} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+            <a href={links.cv} target="_blank" rel="noopener noreferrer" className="inline-block py-2 transition-colors hover:text-text">
               Résumé
             </a>
           </li>

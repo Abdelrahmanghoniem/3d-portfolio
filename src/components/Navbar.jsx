@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { links, navLinks } from "../constants";
 import { useActiveSection } from "../hooks";
 import { emit, EVENTS } from "../utils/events";
@@ -61,14 +62,14 @@ export default function Navbar() {
             </button>
           </li>
           <li className="ml-2">
-            <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost text-sm">
-              Résumé ↗
+            <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost min-h-[40px] py-2 text-sm">
+              Résumé <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </li>
         </ul>
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-md text-text md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-md text-text md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -100,8 +101,8 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3 inline-flex">
-            Résumé ↗
+          <a href={links.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-3">
+            Résumé <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}

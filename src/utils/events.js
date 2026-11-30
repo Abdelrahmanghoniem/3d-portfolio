@@ -11,6 +11,7 @@ export const EVENTS = {
   openProject: "ui:open-project",
   prefill: "ui:contact-prefill",
   claude: "ui:claude-mode",
+  swarm: "ui:claude-swarm",
 };
 
 export const emit = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
@@ -34,8 +35,9 @@ export function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 export const toggleClaude = (on) => emit(EVENTS.claude, on);
+export const toggleSwarm = (on) => emit(EVENTS.swarm, on);
 
-// Scroll to the "Built with Claude" section, where the bug race lives.
-export function playClaude() {
+// Scroll to the section with the Ship It game (and the "Built with Claude" card).
+export function playGame() {
   scrollToSection("claude");
 }

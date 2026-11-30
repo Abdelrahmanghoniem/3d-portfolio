@@ -20,6 +20,13 @@
   ::selection {
     @apply bg-mint text-ink;
   }
+  input,
+  textarea {
+    caret-color: #5eead4;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
   :focus-visible {
     @apply outline-none ring-2 ring-mint ring-offset-2 ring-offset-ink;
   }
@@ -91,13 +98,6 @@
       #06080c;
   }
 
-  .text-gradient {
-    background: linear-gradient(100deg, #5eead4 0%, #818cf8 70%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .card {
     @apply rounded-2xl border border-line bg-surface/[0.92] transition-colors duration-300 hover:border-[#2a3442];
   }
@@ -131,19 +131,36 @@
   }
 
   .chip {
-    @apply rounded-md border border-line bg-raised px-2.5 py-1 font-mono text-xs text-text/80;
+    @apply inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 text-[13px] font-medium text-text/85 transition-colors duration-150;
+  }
+  button.chip {
+    @apply hover:border-[#2f3a48] hover:text-text active:scale-[0.97];
   }
 
-  .btn-primary {
-    @apply inline-flex items-center rounded-lg bg-mint px-5 py-3 font-medium text-ink transition hover:brightness-110 active:translate-y-px;
-  }
-
+  /* One button pair for the whole site: steps up on hover, presses on click. */
+  .btn-primary,
   .btn-ghost {
-    @apply inline-flex items-center rounded-lg border border-line bg-surface/90 px-5 py-3 font-medium text-text transition hover:border-mint/60 hover:text-mint;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-medium transition-[transform,background-color,border-color,color,filter] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none;
+  }
+  .btn-primary {
+    @apply bg-mint text-ink hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply border border-line bg-surface/90 text-text hover:border-mint/60 hover:text-mint;
+  }
+
+  /* Inline text link whose underline draws in on hover. */
+  .link {
+    @apply inline-flex items-center gap-1 font-medium text-mint;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.25s ease-out;
+  }
+  .link:hover {
+    background-size: 100% 1px;
   }
 
   .field-label {
-    @apply mb-2 block font-mono text-xs uppercase tracking-wider text-muted;
+    @apply mb-2 block text-sm font-medium text-muted;
   }
 
   .field {

@@ -11,7 +11,8 @@ import {
   shockwave,
   supernova,
   toggleClaude,
-  playClaude,
+  playGame,
+  toggleSwarm,
 } from "../utils/events";
 import { isModKey, isTyping, shortcut } from "../utils/platform";
 
@@ -40,7 +41,7 @@ const COMMANDS = [
     group: "Actions",
     label: "Copy email address",
     hint: links.email,
-    run: () => copyText(links.email, "Email copied ✔"),
+    run: () => copyText(links.email, "Email copied"),
   },
   { group: "Actions", label: "Write me a message", hint: "contact", run: () => scrollToSection("contact") },
   { group: "Actions", label: "Open résumé", hint: "new tab", run: () => window.open(links.cv, "_blank", "noopener") },
@@ -51,8 +52,9 @@ const COMMANDS = [
     run: () => window.open(links.github, "_blank", "noopener"),
   },
   { group: "Actions", label: "Open the terminal", hint: "about", run: openTerminal },
-  { group: "Claude", label: "Play: spot the bug before Claude", hint: "game", run: playClaude },
+  { group: "Play", label: "Play: Ship It, build 5 features", hint: "game", run: playGame },
   { group: "Claude", label: "Claude colours for the 3D", hint: "✳", run: () => toggleClaude() },
+  { group: "Claude", label: "Replay: Claude crew builds the page", hint: "intro", run: () => toggleSwarm() },
   { group: "3D", label: "Shockwave", hint: "click", run: shockwave },
   { group: "3D", label: "Supernova", hint: "double-click", run: supernova },
   ...sceneSections.map((s, i) => ({ group: "3D", label: `Morph into ${s.shape}`, run: () => morphTo(i) })),
