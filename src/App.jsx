@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import About from "./components/About";
 import CanvasBoundary from "./components/CanvasBoundary";
 import CommandPalette from "./components/CommandPalette";
@@ -152,6 +153,7 @@ export default function App() {
       {webgl && !compact && <SceneHud effects={effects} />}
       <CommandPalette />
       <Toaster />
+      <Analytics />
     </FocusContext.Provider>
   );
 }
