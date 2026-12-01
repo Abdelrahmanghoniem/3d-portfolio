@@ -164,7 +164,7 @@ export const projects = [
     name: "DeadSprint",
     kind: "AI SaaS · Dec 2026",
     description:
-      "Multi-tenant Next.js + TypeScript SaaS that imports ClickUp and Trello backlogs over OAuth and signed webhooks, flags dead work (zombie, duplicate, blocked tasks) and the hours it wastes, and answers questions with a vendor-neutral AI assistant. Postgres row-level security, encrypted tokens, 105 automated tests.",
+      "Multi-tenant Next.js + TypeScript SaaS that imports ClickUp and Trello backlogs over OAuth and signed webhooks, flags dead work (zombie, duplicate, blocked tasks) with the hours it wastes, recommends what to cut from a sprint, and answers questions with a vendor-neutral AI assistant. Postgres row-level security, encrypted tokens, load-tested at 5,000 tasks, 141 automated tests.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vercel"],
     visual: "grid",
     live: "https://deadsprint.vercel.app/",
