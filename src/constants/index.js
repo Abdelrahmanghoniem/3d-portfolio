@@ -135,7 +135,7 @@ export const skillGroups = [
   {
     title: "Databases",
     tone: "amber",
-    skills: ["SQL Server", "MongoDB", "MySQL"],
+    skills: ["SQL Server", "PostgreSQL", "MongoDB", "MySQL"],
   },
   {
     title: "AI Engineering",
@@ -150,7 +150,7 @@ export const skillGroups = [
   {
     title: "DevOps & Tools",
     tone: "indigo",
-    skills: ["Docker", "CI/CD", "Git", "GitHub", "ClickUp", "Figma"],
+    skills: ["Docker", "Vercel", "CI/CD", "Git", "GitHub", "ClickUp", "Figma"],
   },
   {
     title: "Security & Practices",
@@ -160,6 +160,15 @@ export const skillGroups = [
 ];
 
 export const projects = [
+  {
+    name: "DeadSprint",
+    kind: "AI SaaS · Dec 2026",
+    description:
+      "Multi-tenant Next.js + TypeScript SaaS that imports ClickUp and Trello backlogs over OAuth and signed webhooks, flags dead work (zombie, duplicate, blocked tasks) and the hours it wastes, and answers questions with a vendor-neutral AI assistant. Postgres row-level security, encrypted tokens, 105 automated tests.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vercel"],
+    visual: "grid",
+    live: "https://deadsprint.vercel.app/",
+  },
   {
     name: "SQL-MCP",
     kind: "Personal tool · Dec 2025",
