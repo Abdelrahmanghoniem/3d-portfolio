@@ -37,7 +37,7 @@ export default function About() {
         </ul>
       </div>
 
-      <div className="mt-14">
+      <div className="mt-8">
         <p className="mb-4 text-muted">
           Prefer typing? Try <Cmd>whoami</Cmd>, <Cmd>skills</Cmd> or <Cmd>hire</Cmd> below.
         </p>

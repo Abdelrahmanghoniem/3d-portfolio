@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { experiences, learning } from "../constants";
@@ -80,47 +80,90 @@ function Job({ job, index }) {
 // Courses & certificates as a compact list: everything visible at a glance.
 function Courses() {
   return (
-    <div className="mt-20">
-      <h3 className="text-xl font-semibold text-text">Education &amp; courses</h3>
-      <ul className="mt-5 border-t border-line">
-        {learning.map((c) => (
-          <li key={c.title} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:gap-8">
-            <div>
-              <p className="font-medium text-text">{c.title}</p>
-              <p className="mt-0.5 text-sm text-muted">
-                {c.issuer} · {c.notes[0]}
-              </p>
-            </div>
-            <p className="text-sm tabular-nums text-muted sm:pt-0.5">{c.date}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="border-t border-line">
+      {learning.map((c) => (
+        <li key={c.title} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:gap-8">
+          <div>
+            <p className="font-medium text-text">{c.title}</p>
+            <p className="mt-0.5 text-sm text-muted">
+              {c.issuer} · {c.notes[0]}
+            </p>
+          </div>
+          <p className="text-sm tabular-nums text-muted sm:pt-0.5">{c.date}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
+
+const TABS = [
+  { id: "timeline", label: "Experience" },
+  { id: "courses", label: "Education & courses" },
+];
 
 export default function Experience() {
   const listRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 55%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+  const [tab, setTab] = useState(TABS[0].id);
+  const tabsId = useId();
 
   return (
     <Section id="experience" title="Where I've been building.">
-      <div ref={listRef} className="relative">
-        <span className="absolute left-0 top-0 h-full w-px bg-line" aria-hidden="true" />
-        <motion.span
-          style={{ scaleY: fill }}
-          className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-mint to-indigo shadow-[0_0_8px_#5eead4]"
-          aria-hidden="true"
-        />
-        <ol className="space-y-6 pl-6 sm:pl-10">
-          {experiences.map((job, i) => (
-            <Job key={`${job.company}-${job.role}`} job={job} index={i} />
-          ))}
-        </ol>
+      <div role="tablist" aria-label="Experience sections" className="mb-8 flex flex-wrap gap-2">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`${tabsId}-${t.id}-tab`}
+            aria-selected={tab === t.id}
+            aria-controls={`${tabsId}-${t.id}-panel`}
+            tabIndex={tab === t.id ? 0 : -1}
+            onClick={() => setTab(t.id)}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+              const i = TABS.findIndex((x) => x.id === tab);
+              const next = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+              setTab(next.id);
+              document.getElementById(`${tabsId}-${next.id}-tab`)?.focus();
+            }}
+            className="tab"
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
-      <Courses />
+      <div
+        role="tabpanel"
+        id={`${tabsId}-timeline-panel`}
+        aria-labelledby={`${tabsId}-timeline-tab`}
+        hidden={tab !== "timeline"}
+      >
+        <div ref={listRef} className="relative">
+          <span className="absolute left-0 top-0 h-full w-px bg-line" aria-hidden="true" />
+          <motion.span
+            style={{ scaleY: fill }}
+            className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-mint to-indigo shadow-[0_0_8px_#5eead4]"
+            aria-hidden="true"
+          />
+          <ol className="space-y-6 pl-6 sm:pl-10">
+            {experiences.map((job, i) => (
+              <Job key={`${job.company}-${job.role}`} job={job} index={i} />
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div
+        role="tabpanel"
+        id={`${tabsId}-courses-panel`}
+        aria-labelledby={`${tabsId}-courses-tab`}
+        hidden={tab !== "courses"}
+      >
+        <Courses />
+      </div>
     </Section>
   );
 }

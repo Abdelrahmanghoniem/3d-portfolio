@@ -1,11 +1,11 @@
-import { SprintMinds } from "../assets";
+import { SprintMinds, DeadSprint, Portfolio } from "../assets";
 
 // Single source for every link on the site.
 export const links = {
   email: "abdelrahman.gh2002@gmail.com",
   github: "https://github.com/Abdelrahmanghoniem",
   linkedin: "https://www.linkedin.com/in/abdelrahman-ghoniem-827710263",
-  cv: "https://drive.google.com/file/d/1TMJMSc1gmnx-9L5SWoqL85zkCuDsItQ3/view?usp=drive_link",
+  cv: "/Abdelrahman_Ghoniem_CV.pdf",
 };
 
 export const navLinks = [
@@ -164,9 +164,9 @@ export const projects = [
     name: "DeadSprint",
     kind: "AI SaaS · Dec 2026",
     description:
-      "Multi-tenant Next.js + TypeScript SaaS that imports ClickUp and Trello backlogs over OAuth and signed webhooks, flags dead work (zombie, duplicate, blocked tasks) with the hours it wastes, recommends what to cut from a sprint, and answers questions with a vendor-neutral AI assistant. Postgres row-level security, encrypted tokens, load-tested at 5,000 tasks, 141 automated tests.",
+      "Multi-tenant Next.js + TypeScript SaaS (Clerk auth & orgs, guest demo mode) that imports ClickUp and Trello backlogs over OAuth and signed webhooks, flags dead work (zombie, duplicate, blocked tasks) with the hours it wastes, recommends what to cut from a sprint, and answers questions with a vendor-neutral AI assistant. Postgres row-level security, encrypted tokens, load-tested at 5,000 tasks, 140+ automated tests.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Vercel"],
-    visual: "grid",
+    image: DeadSprint,
     live: "https://deadsprint.vercel.app/",
   },
   {
@@ -200,7 +200,7 @@ export const projects = [
     description:
       "React + Three.js site with a custom particle shader, a working terminal, and Ship It, a game about building full-stack features.",
     tags: ["React", "Three.js", "Tailwind CSS", "Claude"],
-    visual: "waves",
+    image: Portfolio,
     source: "https://github.com/Abdelrahmanghoniem/3d-portfolio",
     live: "https://abdelrahman-ghoniem.vercel.app/",
   },

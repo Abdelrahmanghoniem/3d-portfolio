@@ -1,3 +1,4 @@
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, X } from "lucide-react";
 import { skillGroups } from "../constants";
@@ -57,30 +58,49 @@ function FocusPanel() {
 }
 
 export default function Skills() {
+  const [active, setActive] = useState(0);
+  const tabsId = useId();
+  const group = skillGroups[active];
+
   return (
     <Section id="skills" title="The toolbox, end to end.">
       <p className="-mt-6 mb-8 text-muted">Click a skill to see where I&apos;ve used it.</p>
       <FocusPanel />
 
-      <dl className="border-t border-line">
-        {skillGroups.map((g) => (
-          <div key={g.title} className="grid gap-3 border-b border-line py-5 sm:grid-cols-[220px_1fr] sm:gap-8">
-            <dt className="flex items-center gap-2.5 pt-1 font-medium text-text sm:items-start">
-              <span className={`h-2 w-2 shrink-0 rounded-full sm:mt-2 ${dotClass[g.tone]}`} aria-hidden="true" />
-              {g.title}
-            </dt>
-            <dd>
-              <ul className="flex flex-wrap gap-2">
-                {g.skills.map((s) => (
-                  <li key={s}>
-                    <SkillChip name={s} count={usageOf(s).length} />
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
+      <div role="tablist" aria-label="Skill groups" className="mb-6 flex flex-wrap gap-2">
+        {skillGroups.map((g, i) => (
+          <button
+            key={g.title}
+            type="button"
+            role="tab"
+            id={`${tabsId}-${i}-tab`}
+            aria-selected={active === i}
+            aria-controls={`${tabsId}-${i}-panel`}
+            tabIndex={active === i ? 0 : -1}
+            onClick={() => setActive(i)}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+              const next = (active + (e.key === "ArrowRight" ? 1 : skillGroups.length - 1)) % skillGroups.length;
+              setActive(next);
+              document.getElementById(`${tabsId}-${next}-tab`)?.focus();
+            }}
+            className="tab"
+          >
+            <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full ${dotClass[g.tone]}`} aria-hidden="true" />
+            {g.title}
+          </button>
         ))}
-      </dl>
+      </div>
+
+      <div role="tabpanel" id={`${tabsId}-${active}-panel`} aria-labelledby={`${tabsId}-${active}-tab`}>
+        <ul className="flex flex-wrap gap-2">
+          {group.skills.map((s) => (
+            <li key={s}>
+              <SkillChip name={s} count={usageOf(s).length} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
