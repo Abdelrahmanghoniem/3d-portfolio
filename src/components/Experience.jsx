@@ -80,9 +80,9 @@ function Job({ job, index }) {
 // Courses & certificates as a compact list: everything visible at a glance.
 function Courses() {
   return (
-    <ul className="border-t border-line">
+    <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface/[0.92]">
       {learning.map((c) => (
-        <li key={c.title} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[1fr_auto] sm:gap-8">
+        <li key={c.title} className="grid gap-1 px-6 py-4 sm:grid-cols-[1fr_auto] sm:gap-8 sm:px-8">
           <div>
             <p className="font-medium text-text">{c.title}</p>
             <p className="mt-0.5 text-sm text-muted">

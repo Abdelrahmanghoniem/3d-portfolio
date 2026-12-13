@@ -134,7 +134,7 @@ function ProjectModal({ index, onClose, onMove }) {
         transition={{ duration: 0.25 }}
         className="card grid max-h-full w-full max-w-4xl overflow-y-auto !bg-surface md:grid-cols-[1.1fr_1fr]"
       >
-        <div className="relative min-h-[220px] border-b border-line bg-raised md:border-b-0 md:border-r">
+        <div className="relative min-h-[220px] border-b border-line bg-raised md:aspect-[4/3] md:self-start md:border-b-0 md:border-r">
           {project.image ? (
             <Shot src={project.image} alt={`${project.name} screenshot`} />
           ) : (
