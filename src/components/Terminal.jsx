@@ -245,7 +245,7 @@ export default function Terminal() {
             <div
               ref={scrollRef}
               onClick={(e) => !window.getSelection()?.toString() && e.target === e.currentTarget && focusInput()}
-              className={`overflow-y-auto p-4 font-mono text-[13px] leading-6 ${maximized ? "flex-1" : "h-80"}`}
+              className={`overflow-y-auto p-4 font-mono text-[13px] leading-6 ${maximized ? "flex-1" : "h-56 sm:h-80"}`}
               aria-live="polite"
             >
               {lines.map((line) => (

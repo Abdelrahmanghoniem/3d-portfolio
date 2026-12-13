@@ -225,20 +225,20 @@ function ProjectCard({ project, onOpen }) {
           type="button"
           onClick={onOpen}
           aria-label={`Open ${project.name} details`}
-          className="relative block aspect-[16/9] w-full overflow-hidden border-b border-line bg-raised"
+          className="relative block aspect-[2/1] w-full overflow-hidden border-b border-line bg-raised sm:aspect-[16/9]"
         >
           <span className="block h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none">
             {project.image ? <Shot src={project.image} alt={`${project.name} screenshot`} /> : <Visual kind={project.visual} />}
           </span>
         </button>
-        <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
           <h3 className="text-xl font-semibold text-text">
             <button type="button" onClick={onOpen} className="text-left transition-colors hover:text-mint">
               {project.name}
             </button>
           </h3>
           <p className="mt-1 text-sm text-muted">{project.kind}</p>
-          <p className="mt-3 line-clamp-3 flex-1 leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-3 line-clamp-2 flex-1 leading-relaxed text-muted sm:line-clamp-3">{project.description}</p>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies (click to highlight)">
             {project.tags.map((t) => (
               <li key={t}>
@@ -302,7 +302,7 @@ export default function Projects() {
         )}
       </div>
 
-      <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {projects.map((p, i) => (
           <ProjectCard key={p.name} project={p} onOpen={() => setOpenIndex(i)} />
         ))}

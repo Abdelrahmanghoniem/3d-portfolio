@@ -8,7 +8,7 @@ const Cmd = ({ children }) => <code className="font-mono text-[0.9em] text-text"
 export default function About() {
   return (
     <Section id="about" title="Production apps, end to end.">
-      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
         <div className="max-w-[65ch] space-y-5 text-pretty text-lg leading-relaxed text-muted">
           {about.map((p, i) => (
             <p key={i}>{p}</p>

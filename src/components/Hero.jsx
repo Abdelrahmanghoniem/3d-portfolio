@@ -42,7 +42,7 @@ function Typewriter({ words }) {
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-end pb-20 pt-28 lg:items-center lg:pb-0">
+    <section id="top" className="relative flex min-h-0 items-end pb-14 pt-24 sm:pb-20 sm:pt-28 lg:min-h-[100svh] lg:items-center lg:pb-0">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
         <motion.div initial="hidden" animate="show" className="max-w-2xl">
           <motion.h1
