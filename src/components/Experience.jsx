@@ -24,7 +24,7 @@ function Job({ job, index }) {
         aria-hidden="true"
       />
       <article
-        className={`card spot p-6 sm:p-8 ${match ? "!border-mint/70" : ""}`}
+        className={`card spot p-5 sm:p-8 ${match ? "!border-mint/70" : ""}`}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-xl font-semibold text-text">
@@ -33,7 +33,7 @@ function Job({ job, index }) {
           <p className="text-sm tabular-nums text-muted">{job.date}</p>
         </div>
 
-        <ul className="mt-5 space-y-3 text-muted">
+        <ul className="mt-4 space-y-2 text-muted sm:mt-5 sm:space-y-3">
           <li className="flex gap-3 leading-relaxed">
             <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-mint" aria-hidden="true" />
             {first}
@@ -60,14 +60,14 @@ function Job({ job, index }) {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="link mt-4 min-h-[32px] text-sm"
+            className="link mt-3 min-h-[32px] text-sm sm:mt-4"
           >
             {open ? "Show less" : `Show ${rest.length} more`}
             <ChevronDown size={15} aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
           </button>
         )}
 
-        <div className="mt-6 flex flex-wrap gap-2" aria-label="Technologies (click to highlight)">
+        <div className="mt-5 flex flex-wrap gap-2 sm:mt-6" aria-label="Technologies (click to highlight)">
           {job.stack.map((s) => (
             <SkillChip key={s} name={s} />
           ))}
@@ -82,14 +82,14 @@ function Courses() {
   return (
     <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface/[0.92]">
       {learning.map((c) => (
-        <li key={c.title} className="grid gap-1 px-6 py-4 sm:grid-cols-[1fr_auto] sm:gap-8 sm:px-8">
-          <div>
+        <li key={c.title} className="px-5 py-3 sm:px-8 sm:py-4">
+          <div className="flex items-baseline justify-between gap-4">
             <p className="font-medium text-text">{c.title}</p>
-            <p className="mt-0.5 text-sm text-muted">
-              {c.issuer} · {c.notes[0]}
-            </p>
+            <p className="shrink-0 text-sm tabular-nums text-muted">{c.date}</p>
           </div>
-          <p className="text-sm tabular-nums text-muted sm:pt-0.5">{c.date}</p>
+          <p className="mt-0.5 text-sm text-muted">
+            {c.issuer} · {c.notes[0]}
+          </p>
         </li>
       ))}
     </ul>
@@ -110,7 +110,7 @@ export default function Experience() {
 
   return (
     <Section id="experience" title="Where I've been building.">
-      <div role="tablist" aria-label="Experience sections" className="mb-8 flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Experience sections" className="mb-6 flex flex-wrap gap-2 sm:mb-8">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -148,7 +148,7 @@ export default function Experience() {
             className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-mint to-indigo shadow-[0_0_8px_#5eead4]"
             aria-hidden="true"
           />
-          <ol className="space-y-6 pl-6 sm:pl-10">
+          <ol className="space-y-4 pl-6 sm:space-y-6 sm:pl-10">
             {experiences.map((job, i) => (
               <Job key={`${job.company}-${job.role}`} job={job} index={i} />
             ))}
