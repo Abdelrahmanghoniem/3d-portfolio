@@ -96,6 +96,24 @@ export const experiences = [
 
 export const learning = [
   {
+    title: "Claude Platform 101",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    notes: ["Building on the Claude platform"],
+  },
+  {
+    title: "Claude 101",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    notes: ["Claude fundamentals"],
+  },
+  {
+    title: "Introduction to Claude Tag",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    notes: ["Claude Tag basics"],
+  },
+  {
     title: "B.Sc. Computer Science, Information Systems",
     issuer: "MTI University",
     date: "Aug 2024",
