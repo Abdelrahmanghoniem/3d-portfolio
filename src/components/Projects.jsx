@@ -217,7 +217,7 @@ function ProjectCard({ project, onOpen }) {
   const dimmed = focus && !match;
 
   return (
-    <motion.div layout>
+    <motion.div layout className="w-[82%] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink">
       <article
         className={`card spot group flex h-full flex-col overflow-hidden transition-[opacity,transform,border-color] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${dimmed ? "opacity-40" : ""} ${match ? "!border-mint/70" : ""}`}
       >
@@ -302,11 +302,16 @@ export default function Projects() {
         )}
       </div>
 
-      <motion.div layout className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+      {/* Phones: a swipeable row, one card tall, instead of every project stacked full-height. */}
+      <motion.div
+        layout
+        className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
+      >
         {projects.map((p, i) => (
           <ProjectCard key={p.name} project={p} onOpen={() => setOpenIndex(i)} />
         ))}
       </motion.div>
+      <p className="mt-2 text-xs text-muted sm:hidden">Swipe for more →</p>
 
       <AnimatePresence>
         {openIndex !== null && <ProjectModal index={openIndex} onClose={close} onMove={move} />}

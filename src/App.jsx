@@ -114,6 +114,9 @@ export default function App() {
   const webgl = useMemo(hasWebGL, []);
   const reducedMotion = useReducedMotion();
   const compact = useMediaQuery("(max-width: 1023px)");
+  // The 3D particle background is dropped on phones: it fights touch scrolling, drains battery,
+  // and there's no room to show the pause control that desktop/tablet get via SceneHud.
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const effects = useEffectsToggle();
   const [focus, setFocus] = useState(null);
   const focusValue = useMemo(() => ({ focus, setFocus }), [focus]);
@@ -131,7 +134,7 @@ export default function App() {
       </a>
       <ScrollProgress />
       <div className="backdrop" aria-hidden="true" />
-      {webgl && effects && (
+      {webgl && effects && !isMobile && (
         <CanvasBoundary>
           <Suspense fallback={null}>
             <ParticleScene reducedMotion={reducedMotion} compact={compact} />
@@ -150,7 +153,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      {webgl && !compact && <SceneHud effects={effects} />}
+      {webgl && !isMobile && <SceneHud effects={effects} />}
       <CommandPalette />
       <Toaster />
       <SpeedInsights />
