@@ -46,7 +46,7 @@ Personal portfolio of Abdelrahman Ghoniem, Full-Stack Software Engineer (Cairo, 
 
 ## Evidence on Hand
 
-- CV: `C:\Users\Admin\Desktop\CV\Abdelrahman_Ghoniem_CV_2026-11.docx` and its public Drive PDF.
+- CV: `C:\Users\Admin\Desktop\CV\Abdelrahman_Ghoniem_CV_2026-11.docx`, hosted on the site itself at `public/Abdelrahman-Ghoniem-CV.pdf`.
 - Experience bullets, skills, courses and education in `src/constants/index.js`, aligned with the CV.
 - Public projects: SQL-MCP (personal MCP server, no public repo confirmed), Sprint Minds e-commerce (GitHub: Abdelrahmanghoniem/E-Commerce_Mern), Data Cleansing System (graduation project, grade B+), this portfolio (GitHub: Abdelrahmanghoniem/3d-portfolio).
 - Asset: `src/assets/SprintMinds.png` screenshot. No headshot, testimonials, client logos or case-study metrics beyond the CV exist; do not fabricate them.
